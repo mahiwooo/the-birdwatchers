@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE BIRDWATCHERS: WHERE PATIENCE TAKES FLIGHTS — Canopy Chronicle</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canopy: '#162B20',
+            moss: '#274736',
+            parchment: '#F6F3EB',
+            cream: '#EFECE2',
+            amberdawn: '#D4952A',
+            ink: '#1B221E',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base editorial styling & subtle organic paper texture */
+    body {
+      background-color: #F6F3EB;
+      color: #1B221E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .paper-texture {
+      background-image: radial-gradient(rgba(22, 43, 32, 0.055) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    /* Atmospheric Entry Cover Mist & Rays */
+    @keyframes mistDrift {
+      0%, 100% { transform: translateX(-3%) translateY(0px); opacity: 0.45; }
+      50% { transform: translateX(3%) translateY(-8px); opacity: 0.72; }
+    }
+    .mist-layer {
+      animation: mistDrift 11s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pulseRing 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Equalizer Bars for Ambient Audio Player */
+    @keyframes eqBar {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+    .eq-bar-1 { animation: eqBar 0.85s ease-in-out infinite; }
+    .eq-bar-2 { animation: eqBar 0.65s ease-in-out infinite 0.15s; }
+    .eq-bar-3 { animation: eqBar 0.95s ease-in-out infinite 0.3s; }
+    .eq-bar-4 { animation: eqBar 0.72s ease-in-out infinite 0.1s; }
+    .eq-paused { animation-play-state: paused !important; height: 28% !important; }
+
+    /* Shake animation when viewfinder misses the bird */
+    @keyframes hudShake {
+      0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+      20% { transform: translate(-50%, -50%) translateX(-10px); }
+      40% { transform: translate(-50%, -50%) translateX(10px); }
+      60% { transform: translate(-50%, -50%) translateX(-7px); }
+      80% { transform: translate(-50%, -50%) translateX(7px); }
+    }
+    .hud-shake {
+      animation: hudShake 0.36s ease-in-out;
+    }
+
+    /* Camera flash overlay */
+    @keyframes cameraFlash {
+      0% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+    .flash-active {
+      animation: cameraFlash 0.65s ease-out forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #EFECE2; }
+    ::-webkit-scrollbar-thumb { background: #274736; border-radius: 9999px; }
+  </style>
+</head>
+<body class="paper-texture selection:bg-amberdawn/30 selection:text-canopy">
+
+  <!-- =====================================================================
+       1. FULLSCREEN ENTRY COVER + AMBIENT BIRDSONG TRIGGER
+  ====================================================================== -->
+  <section id="entry-cover" class="fixed inset-0 z-50 flex flex-col justify-between bg-canopy text-parchment transition-all duration-1000 overflow-hidden">
+    <!-- Layered Dawn Canopy SVG Backdrop -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0d1c14] via-[#162B20] to-[#1f3b2c]"></div>
+      <!-- Golden Morning Sunbeams -->
+      <div class="absolute -top-24 left-1/4 w-[55vw] h-[120vh] bg-gradient-to-b from-amberdawn/20 via-amberdawn/5 to-transparent rotate-12 blur-3xl mist-layer"></div>
+      <div class="absolute top-0 right-10 w-[40vw] h-[95vh] bg-gradient-to-b from-emerald-300/10 via-transparent to-transparent -rotate-6 blur-2xl"></div>
+
+      <!-- Layered Forest Canopy & Branch Silhouettes -->
+      <svg class="absolute inset-0 w-full h-full object-cover opacity-55" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <!-- Distant misty ridge & trees -->
+        <path d="M0 640 Q240 540 480 610 T960 580 T1440 630 L1440 900 L0 900 Z" fill="#102218" />
+        <path d="M0 710 Q360 650 720 720 T1440 680 L1440 900 L0 900 Z" fill="#0b1811" />
+        <!-- Hanging foliage top left -->
+        <path d="M-20 0 L460 0 C390 95 310 155 180 185 C95 205 40 265 -20 330 Z" fill="#0c1912" />
+        <!-- Hanging foliage top right -->
+        <path d="M1460 0 L960 0 C1040 110 1150 160 1280 210 C1360 240 1420 295 1460 360 Z" fill="#0c1912" />
+        <!-- Perched Bird Silhouette on a Slender Branch (Upper Right) -->
+        <path d="M1080 270 Q1190 235 1320 248" stroke="#09130e" stroke-width="5" stroke-linecap="round" />
+        <g transform="translate(1175, 206)">
+          <path d="M18 32 C12 24 14 12 24 8 C30 5 37 8 40 13 L51 11 L42 18 C43 27 36 35 26 37 L10 49 L16 35 Z" fill="#D4952A" opacity="0.85" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Top Cover Masthead -->
+    <header class="relative z-10 flex items-center justify-between px-6 sm:px-12 pt-7">
+      <div class="flex items-center gap-3">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-amberdawn"></span>
+        <span class="font-mono text-xs tracking-[0.22em] uppercase text-parchment/80">Canopy Chronicle • Special Multimedia Feature</span>
+      </div>
+      <span class="hidden sm:inline-block font-mono text-xs text-parchment/65">HANOI, VIETNAM • 04:30 AM</span>
+    </header>
+
+    <!-- Center Editorial Title & Enter CTA -->
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center my-auto">
+      <p class="font-mono text-xs sm:text-sm tracking-[0.28em] uppercase text-amberdawn mb-4">
+        Interactive Longform Journalism
+      </p>
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.06] text-parchment drop-shadow-sm">
+        THE BIRDWATCHERS:<br />
+        <span class="italic font-semibold text-amberdawn">WHERE PATIENCE TAKES FLIGHTS</span>
+      </h1>
+      <p class="mt-6 max-w-2xl mx-auto text-sm sm:text-lg text-parchment/85 font-light leading-relaxed">
+        Before dawn breaks over Hanoi’s Botanical Garden, a quiet community gathers with 600mm lenses, field notebooks, and practiced stillness—tracking fleeting wings in a hunt without gunfire.
+      </p>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button id="enter-canopy-btn" type="button" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-amberdawn text-canopy font-semibold text-sm sm:text-base tracking-wide shadow-2xl hover:bg-[#e3a436] transition-all duration-300 cursor-pointer">
+          <span class="absolute inset-0 rounded-full border-2 border-amberdawn pulse-ring pointer-events-none"></span>
+          <svg class="w-5 h-5 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <span>ENTER THE CANOPY (WITH SOUND)</span>
+        </button>
+
+        <button id="enter-silent-btn" type="button" class="px-6 py-3.5 rounded-full border border-parchment/30 text-parchment/80 hover:text-parchment hover:border-parchment/60 text-xs sm:text-sm font-mono tracking-wider uppercase transition cursor-pointer">
+          Read Silently
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Cover Meta -->
+    <footer class="relative z-10 px-6 sm:px-12 pb-7 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-parchment/60">
+      <span>ONLINE JOURNALISM FINAL PROJECT • MULTIMEDIA EDITION</span>
+      <span>HEADPHONES RECOMMENDED FOR DAWN FIELD AUDIO</span>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       TOP STICKY MAGAZINE NAVIGATION BAR ("CANOPY CHRONICLE")
+  ====================================================================== -->
+  <nav id="top-navbar" class="sticky top-0 z-40 bg-canopy/95 backdrop-blur-md text-parchment border-b border-parchment/10 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Masthead -->
+      <a href="#chapter-1" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-amberdawn/20 border border-amberdawn/50 flex items-center justify-center text-amberdawn">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21 5c-1.11.35-2.33.5-3.5.5-1.95 0-4.05-.4-5.5-1.5-1.45 1.1-3.55 1.5-5.5 1.5S2.45 5.4 1 4.5v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 19.05 5.05 18.5 6.5 18.5c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V4.5c-.6.45-1.25.75-2 1z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold tracking-wider text-base sm:text-lg text-parchment block leading-none">CANOPY CHRONICLE</span>
+          <span class="font-mono text-[10px] tracking-[0.2em] text-amberdawn uppercase hidden sm:block">Field Reportage</span>
+        </div>
+      </a>
+
+      <!-- Chapter Links -->
+      <div class="hidden md:flex items-center gap-1 lg:gap-2 text-xs font-mono uppercase tracking-wider">
+        <a href="#chapter-1" class="px-3 py-1.5 rounded-full hover:bg-moss transition">01. Dawn</a>
+        <a href="#chapter-2" class="px-3 py-1.5 rounded-full hover:bg-moss transition">02. Gear</a>
+        <a href="#chapter-3" class="px-3 py-1.5 rounded-full hover:bg-moss text-amberdawn font-semibold transition">03. 600mm Lens</a>
+        <a href="#chapter-4" class="px-3 py-1.5 rounded-full hover:bg-moss transition">04. Voices</a>
+        <a href="#chapter-5" class="px-3 py-1.5 rounded-full hover:bg-moss transition">05. Protect</a>
+      </div>
+
+      <!-- Live Ambient Audio Toggle Pill -->
+      <button id="nav-audio-toggle" type="button" class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-moss/90 hover:bg-moss border border-amberdawn/40 text-xs font-mono transition cursor-pointer">
+        <span id="nav-audio-dot" class="w-2 h-2 rounded-full bg-parchment/40"></span>
+        <span id="nav-audio-label">BIRDSONG: OFF</span>
+      </button>
+    </div>
+    <!-- Reading Progress Bar -->
+    <div class="w-full h-[2px] bg-canopy">
+      <div id="reading-progress" class="h-full bg-amberdawn w-0 transition-all duration-150"></div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       EDITORIAL HERO BANNER (INSIDE ARTICLE)
+  ====================================================================== -->
+  <header class="relative bg-canopy text-parchment py-16 sm:py-24 px-6 border-b-4 border-amberdawn overflow-hidden">
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-widest text-amberdawn mb-5">
+        <span class="px-3 py-1 rounded-full bg-moss border border-amberdawn/30">Feature Story</span>
+        <span>Hanoi Botanical Garden &amp; Red River Wetlands</span>
+        <span>•</span>
+        <span>8 Min Interactive Read</span>
+      </div>
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight">
+        THE BIRDWATCHERS:<br />
+        <span class="italic font-normal text-amberdawn">WHERE PATIENCE TAKES FLIGHTS</span>
+      </h1>
+      <p class="mt-6 text-base sm:text-xl text-parchment/85 max-w-3xl leading-relaxed font-light">
+        An intimate portrait of Hanoi’s wild-bird photographers—where heavy telephoto glass, pre-dawn vigils, and conservation ethics converge beneath the urban canopy.
+      </p>
+
+      <!-- Story Metadata Strip -->
+      <div class="mt-10 pt-6 border-t border-parchment/15 grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
+        <div>
+          <span class="text-parchment/50 block">LOCATION</span>
+          <span class="text-parchment font-medium">21.0396° N, 105.8315° E</span>
+        </div>
+        <div>
+          <span class="text-parchment/50 block">OPTIMAL WINDOW</span>
+          <span class="text-parchment font-medium">04:30 AM – 07:30 AM</span>
+        </div>
+        <div>
+          <span class="text-parchment/50 block">PRIMARY OPTICS</span>
+          <span class="text-parchment font-medium">500mm – 600mm Telephoto</span>
+        </div>
+        <div>
+          <span class="text-parchment/50 block">INTERACTIVE MODE</span>
+          <span class="text-amberdawn font-medium">Audio + Viewfinder Active</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN LONGFORM CONTENT CONTAINER
+  ====================================================================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-8 py-14 space-y-24">
+
+    <!-- ===================================================================
+         CHAPTER 01: A MORNING IN SEARCH OF BIRDS
+    ==================================================================== -->
+    <section id="chapter-1" class="scroll-mt-24">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-amberdawn bg-canopy px-3 py-1 rounded-full">Chapter 01</span>
+          <span class="h-px flex-1 bg-canopy/15"></span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-canopy leading-tight">
+          A morning in search of birds
+        </h2>
+
+        <div class="mt-8 space-y-5 text-base sm:text-lg leading-relaxed text-ink/90">
+          <p class="first-letter:font-display first-letter:text-6xl first-letter:font-bold first-letter:text-canopy first-letter:float-left first-letter:mr-3 first-letter:leading-none">
+            As the city slowly awakens, a small group of bird enthusiasts makes its way through a green corner of Hanoi. Backpacks, binoculars, and cameras fitted with long telephoto lenses accompany them on their search. Their footsteps slow as their eyes scan the tree branches and their ears listen carefully for the slightest bird call. Every second counts; a moment of distraction could mean missing a sighting altogether.
+          </p>
+          <p>
+            At Hanoi's Botanical Garden, some birds appear relatively accustomed to the steady presence of visitors. They may even perch surprisingly close to people. Yet observing them is not always as easy as it seems. Mr. Duong, an experienced bird photographer, explained that even birds accustomed to people may fly away when a camera is pointed at them.
+          </p>
+        </div>
+
+        <!-- Editorial Pull-Quote from Mr. Duong -->
+        <blockquote class="my-10 p-7 sm:p-9 rounded-2xl bg-canopy text-parchment border-l-8 border-amberdawn shadow-xl relative overflow-hidden">
+          <svg class="w-12 h-12 text-amberdawn/20 absolute top-4 right-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+          </svg>
+          <p class="font-serif italic text-xl sm:text-2xl leading-relaxed text-parchment/95 relative z-10">
+            “Birds see humans as potential enemies. They may not fly away when someone is standing nearby, but the moment that person points a camera at them, they can take off. They might perceive the lens as something being aimed at them, as if they were about to be shot.”
+          </p>
+          <footer class="mt-4 font-mono text-xs uppercase tracking-widest text-amberdawn">
+            — Mr. Duong, Veteran Bird Photographer (Nearly 10 Years in the Field)
+          </footer>
+        </blockquote>
+
+        <p class="text-base sm:text-lg leading-relaxed text-ink/90">
+          This brief but delicate interaction reflects the nature of birdwatching: it is not simply about walking through nature and taking photographs. It is an experience built around observation, awareness, and patience. Behind every successful shot lies a combination of preparation, experience, and, sometimes, a little luck.
+        </p>
+
+        <!-- Interactive Stealth & Lens Perception Simulator -->
+        <div class="mt-10 p-6 sm:p-7 rounded-2xl bg-cream border border-canopy/15 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-moss font-semibold">Interactive Field Insight</span>
+              <h3 class="font-display text-xl font-bold text-canopy">Test Bird Alertness: Lens Movement Speed</h3>
+            </div>
+            <span id="stealth-status-badge" class="font-mono text-xs px-3 py-1 rounded-full bg-moss text-parchment">CALM &amp; PERCHED</span>
+          </div>
+          <p class="text-sm text-ink/75 mb-4">
+            Drag the slider to simulate how quickly you raise a 600mm telephoto lens toward a perched bird in Hanoi’s Botanical Garden:
+          </p>
+          <input id="stealth-slider" type="range" min="0" max="100" value="20" class="w-full accent-canopy cursor-pointer" />
+          <div class="flex justify-between font-mono text-[11px] text-ink/60 mt-1">
+            <span>Slow &amp; Concealed (0.1 m/s)</span>
+            <span>Steady Crouch</span>
+            <span>Sudden Lens Aim (Fast)</span>
+          </div>
+          <div id="stealth-feedback" class="mt-4 p-4 rounded-xl bg-parchment border border-canopy/10 text-sm text-canopy flex items-center gap-3">
+            <span id="stealth-bird-icon" class="text-2xl transition-transform duration-300">🐦</span>
+            <p id="stealth-text"><strong>Steady Observation:</strong> The bird remains relaxed on the branch, preening its feathers while you slowly align your tripod.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 02: BEFORE THE "HUNT" BEGINS: HOW BIRDWATCHERS PREPARE
+    ==================================================================== -->
+    <section id="chapter-2" class="scroll-mt-24 pt-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-amberdawn bg-canopy px-3 py-1 rounded-full">Chapter 02</span>
+          <span class="h-px flex-1 bg-canopy/15"></span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-canopy leading-tight">
+          Before the “hunt” begins: How birdwatchers prepare
+        </h2>
+        <p class="mt-6 text-base sm:text-lg leading-relaxed text-ink/90">
+          A successful birdwatching trip begins with careful preparation. For experienced bird photographers, choosing the right equipment is essential. Each item serves a different purpose, from capturing birds in motion to supporting heavy camera setups and protecting devices outdoors. Here is a closer look at the essential tools behind bird photography.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE MINI-GAME 1: PACK THE BIRDWATCHER'S FIELD BAG -->
+      <div class="mt-10 rounded-3xl bg-canopy text-parchment p-6 sm:p-10 shadow-2xl border border-amberdawn/25">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-parchment/15">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberdawn">Interactive Kit Builder • Sections 2.1 – 2.4</span>
+            <h3 class="font-display text-2xl sm:text-4xl font-bold mt-1">Pack the Birdwatcher’s Field Bag</h3>
+            <p class="text-sm sm:text-base text-parchment/80 mt-2 max-w-2xl">
+              Select the <strong>4 essential tools</strong> required for ethical wild-bird photography from the 8 items below. Avoid items that startle or harm wildlife.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 font-mono text-xs">
+            <span class="px-3.5 py-2 rounded-xl bg-moss border border-parchment/15">
+              PACKED: <strong id="bag-count" class="text-amberdawn">0</strong> / 4
+            </span>
+            <button id="reset-bag-btn" type="button" class="px-3.5 py-2 rounded-xl bg-parchment/10 hover:bg-parchment/20 text-parchment transition cursor-pointer">
+              Reset Bag
+            </button>
+          </div>
+        </div>
+
+        <!-- 8 Gear Items Grid -->
+        <div id="gear-grid" class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Live Feedback & Technical Field Dossier -->
+        <div id="bag-feedback-panel" class="mt-7 p-5 sm:p-6 rounded-2xl bg-moss/60 border border-parchment/15">
+          <p class="font-mono text-xs uppercase tracking-wider text-amberdawn mb-2">Field Kit Inspection Log</p>
+          <p id="bag-status-msg" class="text-sm sm:text-base text-parchment/90">
+            Click any item above to pack your field backpack and unlock technical notes from Mr. Duong’s kit.
+          </p>
+          <div id="unlocked-gear-notes" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Beyond the Equipment + Interactive Merlin Bird Call Preview -->
+      <div class="max-w-3xl mx-auto mt-14 space-y-5 text-base sm:text-lg leading-relaxed text-ink/90">
+        <h3 class="font-display text-2xl sm:text-3xl font-bold text-canopy">Beyond the equipment</h3>
+        <p>
+          Having the right equipment is only part of the preparation; it also involves researching bird species and their behaviour. Experienced birdwatchers often rely on knowledge of flight patterns and feeding habits to identify birds, sometimes recognising them before they even land.
+        </p>
+        <p>
+          For younger enthusiasts, technology has become another useful tool. <strong>Ms. Ha</strong>, a young birdwatcher and birding guide, shared that many people in her community use applications such as <strong>eBird</strong> and <strong>Merlin</strong> to identify and record bird sightings. More experienced members, meanwhile, often rely on field guides and knowledge shared among fellow birdwatchers.
+        </p>
+        <p>
+          Time is equally important. Some trips require birdwatchers to set off as early as <strong>three or four in the morning</strong>, as certain species only appear briefly around sunrise. Whether preparing expensive equipment or simply planning a visit to a nearby park, every detail contributes to the experience. After all, wild birds follow their own schedules, not ours.
+        </p>
+
+        <!-- Interactive Merlin Acoustic Call & Field Note Card -->
+        <div class="mt-8 p-6 sm:p-7 rounded-2xl bg-cream border border-canopy/15 shadow-sm">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-amberdawn bg-canopy px-2.5 py-0.5 rounded">Merlin Sound ID Simulation</span>
+              <h4 class="font-display text-xl font-bold text-canopy mt-1.5">Listen &amp; Identify: Dawn Calls of Hanoi</h4>
+            </div>
+            <span class="font-mono text-xs text-ink/60">Click species to play call</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" data-call="kingfisher" class="merlin-btn p-4 rounded-xl bg-parchment hover:bg-canopy hover:text-parchment border border-canopy/15 text-left transition group cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-amberdawn font-semibold">01 • WATER'S EDGE</span>
+                <span class="text-base">🔊</span>
+              </div>
+              <p class="font-display font-bold text-lg mt-1">Common Kingfisher</p>
+              <p class="text-xs opacity-75 mt-1">High, sharp “chee-kee-kee” whistle over ponds.</p>
+            </button>
+
+            <button type="button" data-call="sunbird" class="merlin-btn p-4 rounded-xl bg-parchment hover:bg-canopy hover:text-parchment border border-canopy/15 text-left transition group cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-amberdawn font-semibold">02 • BLOSSOM CANOPY</span>
+                <span class="text-base">🔊</span>
+              </div>
+              <p class="font-display font-bold text-lg mt-1">Olive-backed Sunbird</p>
+              <p class="text-xs opacity-75 mt-1">Rapid, metallic trill descending in pitch.</p>
+            </button>
+
+            <button type="button" data-call="bulbul" class="merlin-btn p-4 rounded-xl bg-parchment hover:bg-canopy hover:text-parchment border border-canopy/15 text-left transition group cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-amberdawn font-semibold">03 • UPPER BRANCHES</span>
+                <span class="text-base">🔊</span>
+              </div>
+              <p class="font-display font-bold text-lg mt-1">Red-whiskered Bulbul</p>
+              <p class="text-xs opacity-75 mt-1">Cheerful, bubbly four-note dawn phrase.</p>
+            </button>
+          </div>
+          <p id="merlin-readout" class="mt-4 font-mono text-xs text-moss">
+            Select a species card above to synthesize its acoustic signature via Web Audio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 03: A HUNT WITHOUT GUNFIRE + SIGNATURE 600MM VIEWFINDER GAME
+    ==================================================================== -->
+    <section id="chapter-3" class="scroll-mt-24 pt-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-amberdawn bg-canopy px-3 py-1 rounded-full">Chapter 03</span>
+          <span class="h-px flex-1 bg-canopy/15"></span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-canopy leading-tight">
+          A Hunt Without Gunfire: What Happens During a Birdwatching Session?
+        </h2>
+        <p class="mt-6 text-base sm:text-lg leading-relaxed text-ink/90">
+          Unlike other noisy outdoor trips, a birdwatching session starts in almost complete silence. Surrounded by the sound of wind and leaves, the "hunt" happens with just quiet footsteps and eyes looking up at the trees or across the water, patiently searching for small movements.
+        </p>
+      </div>
+
+      <!-- =================================================================
+           SIGNATURE INTERACTIVE SECTION: THROUGH THE 600MM LENS
+      ================================================================== -->
+      <div class="my-12 rounded-3xl bg-[#0d1912] text-parchment p-5 sm:p-8 shadow-2xl border-2 border-amberdawn/40">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-amberdawn animate-pulse"></span>
+              <span class="font-mono text-xs uppercase tracking-[0.22em] text-amberdawn">Interactive Viewfinder Experience</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-4xl font-bold mt-1">Through the 600mm Lens: Spot the Perched Bird</h3>
+            <p class="text-xs sm:text-sm text-parchment/80 mt-1">
+              Pan your circular telephoto viewfinder across the darkened canopy to find the hidden bird perched on a branch, then <strong>click to capture</strong>.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span id="lens-attempts-badge" class="font-mono text-xs px-3 py-2 rounded-xl bg-canopy border border-parchment/15">
+              SHOTS FIRED: <strong id="shot-counter" class="text-amberdawn">0</strong>
+            </span>
+            <button id="reset-lens-btn" type="button" class="px-4 py-2 rounded-xl bg-amberdawn text-canopy font-mono text-xs font-semibold uppercase tracking-wider hover:bg-[#e5a638] transition cursor-pointer">
+              Reset Search
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Banner (Missed / Captured) -->
+        <div id="lens-feedback-banner" class="mb-4 px-4 py-3 rounded-xl bg-canopy/90 border border-parchment/15 flex items-center justify-between gap-3 text-xs sm:text-sm font-mono transition-all">
+          <span id="lens-feedback-text" class="text-parchment/90">
+            [STANDBY] Move cursor (or drag finger) over the dark frame below to scan the tree branches...
+          </span>
+          <span id="lens-coords" class="text-amberdawn shrink-0 hidden sm:inline">X:000 Y:000</span>
+        </div>
+
+        <!-- 16:9 Interactive Dark Canopy & Viewfinder Frame -->
+        <div id="lens-stage" class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-parchment/20 select-none cursor-none shadow-inner bg-black">
+          <!-- High-craft HTML5 Canvas rendering the richly illustrated woodland & perched bird -->
+          <canvas id="canopy-canvas" class="w-full h-full block"></canvas>
+
+          <!-- Circular Telephoto Viewfinder HUD Overlay (tracks pointer) -->
+          <div id="viewfinder-reticle" class="pointer-events-none absolute w-[170px] h-[170px] sm:w-[205px] sm:h-[205px] rounded-full border-2 border-amberdawn/90 shadow-[0_0_35px_rgba(212,149,42,0.35)] flex items-center justify-center transition-opacity duration-300" style="left: 50%; top: 50%; transform: translate(-50%, -50%);">
+            <!-- Outer Optical Ring -->
+            <div class="absolute inset-1.5 rounded-full border border-parchment/30"></div>
+            <!-- Crosshair Lines -->
+            <div class="w-full h-[1px] bg-amberdawn/35"></div>
+            <div class="h-full w-[1px] bg-amberdawn/35 absolute"></div>
+            <!-- Center AF Focus Brackets -->
+            <div id="af-bracket" class="w-11 h-11 border-2 border-amberdawn rounded-sm flex items-center justify-center transition-colors duration-150">
+              <div class="w-1.5 h-1.5 rounded-full bg-amberdawn"></div>
+            </div>
+            <!-- Top HUD Label -->
+            <span class="absolute -top-6 bg-black/80 text-amberdawn font-mono text-[10px] px-2 py-0.5 rounded border border-amberdawn/40 whitespace-nowrap">
+              600MM F/4 • 1/2500S
+            </span>
+            <!-- Bottom HUD Prompt -->
+            <span class="absolute -bottom-6 bg-black/80 text-parchment font-mono text-[10px] px-2 py-0.5 rounded border border-parchment/20 whitespace-nowrap">
+              CLICK TO SHUTTER
+            </span>
+          </div>
+
+          <!-- Camera Shutter White Flash Overlay -->
+          <div id="shutter-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0"></div>
+
+          <!-- Captured Species Identification Card (Appears on Hit) -->
+          <div id="captured-species-card" class="hidden absolute bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 sm:w-96 p-5 rounded-2xl bg-canopy/95 backdrop-blur-md border-2 border-amberdawn text-parchment shadow-2xl z-20">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-amberdawn font-semibold">✓ Target Captured!</span>
+              <span class="font-mono text-[11px] text-parchment/70">ISO 800 • 1/2500s</span>
+            </div>
+            <h4 class="font-display text-2xl font-bold mt-1 text-parchment">White-throated Kingfisher</h4>
+            <p class="font-mono text-xs italic text-amberdawn/90">Halcyon smyrnensis • Hanoi Botanical Garden</p>
+            <p class="mt-2.5 text-xs sm:text-sm text-parchment/85 leading-relaxed">
+              Perched motionless on a shaded moss branch above the garden pond. You held steady within the critical 5-second window before it took flight!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 5-Step Field Routine -->
+      <div class="max-w-4xl mx-auto mt-14">
+        <div class="mb-6">
+          <span class="font-mono text-xs uppercase tracking-widest text-moss font-semibold">Field Methodology</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-canopy mt-1">The 5-Step Birdwatching Routine</h3>
+          <p class="text-sm text-ink/75 mt-1">Click each phase below to explore how Hanoi birdwatchers work in quiet coordination:</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <!-- Step Selector Pills -->
+          <div class="md:col-span-5 flex flex-col gap-2.5" id="routine-tabs">
+            <button type="button" data-step="0" class="routine-tab active text-left p-4 rounded-2xl bg-canopy text-parchment border border-canopy transition cursor-pointer">
+              <span class="font-mono text-xs text-amberdawn block">STEP 01</span>
+              <span class="font-display font-bold text-lg">Observing and spotting the target</span>
+            </button>
+            <button type="button" data-step="1" class="routine-tab text-left p-4 rounded-2xl bg-cream hover:bg-canopy/10 text-canopy border border-canopy/15 transition cursor-pointer">
+              <span class="font-mono text-xs text-moss block">STEP 02</span>
+              <span class="font-display font-bold text-lg">Identifying the species</span>
+            </button>
+            <button type="button" data-step="2" class="routine-tab text-left p-4 rounded-2xl bg-cream hover:bg-canopy/10 text-canopy border border-canopy/15 transition cursor-pointer">
+              <span class="font-mono text-xs text-moss block">STEP 03</span>
+              <span class="font-display font-bold text-lg">Approaching and choosing a spot</span>
+            </button>
+            <button type="button" data-step="3" class="routine-tab text-left p-4 rounded-2xl bg-cream hover:bg-canopy/10 text-canopy border border-canopy/15 transition cursor-pointer">
+              <span class="font-mono text-xs text-moss block">STEP 04</span>
+              <span class="font-display font-bold text-lg">Waiting and taking photos</span>
+            </button>
+            <button type="button" data-step="4" class="routine-tab text-left p-4 rounded-2xl bg-cream hover:bg-canopy/10 text-canopy border border-canopy/15 transition cursor-pointer">
+              <span class="font-mono text-xs text-moss block">STEP 05</span>
+              <span class="font-display font-bold text-lg">Checking the results</span>
+            </button>
+          </div>
+
+          <!-- Active Step Detail Card -->
+          <div class="md:col-span-7 p-7 sm:p-8 rounded-3xl bg-cream border border-canopy/15 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span id="routine-badge" class="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-amberdawn/20 text-canopy font-semibold">Phase 01 / 05</span>
+                <span id="routine-icon" class="text-3xl">👀</span>
+              </div>
+              <h4 id="routine-title" class="font-display text-2xl sm:text-3xl font-bold text-canopy">
+                Observing and spotting the target
+              </h4>
+              <p id="routine-desc" class="mt-4 text-base sm:text-lg leading-relaxed text-ink/90">
+                Birdwatchers look across tree branches or water surfaces while listening carefully for bird sounds. Even a soft chirp or a moving leaf can be a sign that a bird is nearby.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-canopy/10 flex items-center justify-between font-mono text-xs text-moss">
+              <span id="routine-tip">KEY SKILL: Acoustic awareness &amp; peripheral scanning</span>
+              <span>HANOI FIELD LOG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mr. Duong's Second Quote & 5-Second Window Narrative -->
+      <div class="max-w-3xl mx-auto mt-12 space-y-6 text-base sm:text-lg leading-relaxed text-ink/90">
+        <p>
+          Talking about the skills needed to find and get close to wild birds, Mr. Duong shared:
+        </p>
+
+        <blockquote class="p-7 sm:p-8 rounded-2xl bg-cream border-l-8 border-moss shadow-sm">
+          <p class="font-serif italic text-xl sm:text-2xl leading-relaxed text-canopy">
+            “This relies mostly on experience or knowledge passed down among fellow birders. First, you identify a bird by its flight style and daily habits. If you wait until you see it clearly, it’s usually too late. Second, you have to understand its habits beforehand, like how it searches for food or locates its nest. Some birds will perch on a distant branch for a long time before returning to their nest, checking carefully to see if there is any danger or if their chicks' hiding spot might be exposed.”
+          </p>
+          <footer class="mt-3 font-mono text-xs uppercase tracking-widest text-moss">
+            — Mr. Duong on Reading Avian Instincts
+          </footer>
+        </blockquote>
+
+        <p>
+          However, good preparation does not always bring success. Wild birds move constantly and never follow a plan. Even after waking up at three or four in the morning to reach a good spot before dawn, photographers still have to race against time and animal instincts. A bird might land on a branch for only <strong>five seconds</strong> before flying away, leaving little room for hesitation. Because wild birds naturally see humans as a threat, even a small movement or pointing a camera lens in their direction can scare them off immediately. On top of that, some migratory species only return to their resting places at dusk when the light is already too dim, making it nearly impossible to get a clear shot.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 04: BEHIND THE LENS + INTERACTIVE POSTCARD BUILDER
+    ==================================================================== -->
+    <section id="chapter-4" class="scroll-mt-24 pt-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-amberdawn bg-canopy px-3 py-1 rounded-full">Chapter 04</span>
+          <span class="h-px flex-1 bg-canopy/15"></span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-canopy leading-tight">
+          Behind the Lens: Why Are They Passionate About Birdwatching?
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-ink/85">
+          Everyone who joins birdwatching has their own story, bringing different age groups together in the same community.
+        </p>
+      </div>
+
+      <!-- Generational Perspectives: Split / Interactive Focus -->
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Younger Generation Card: Ms. Nguyen Thanh Ha -->
+        <article class="p-7 sm:p-9 rounded-3xl bg-cream border border-canopy/15 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-amberdawn text-canopy font-semibold">The Younger Generation</span>
+              <span class="font-mono text-xs text-moss">eBird • Merlin • WhatsApp</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-canopy">
+              A Fresh View from the Younger Generation
+            </h3>
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-ink/90">
+              At a young age, despite having many exciting hobbies to choose from, <strong>Ms. Nguyen Thanh Ha</strong> found joy in quietly watching wild birds. Sharing how she found this hobby and why she decided to join the community, Ms. Ha said:
+            </p>
+            <blockquote class="my-5 p-5 rounded-2xl bg-parchment border-l-4 border-amberdawn font-serif italic text-lg text-canopy leading-relaxed">
+              “Actually, I’ve loved nature since I was a child, and as I grew up, it also became part of my job. Right now, I work as a tour guide taking guests out on birdwatching trips like this. I only started recently, just this year. As a young person, the more I went birdwatching, the more interested I became. At first, I didn’t know one bird from another. But after observing, learning, and getting to see and recognize more species, I started to fall in love with it and gradually became ‘addicted’ to birdwatching.”
+            </blockquote>
+            <p class="text-sm sm:text-base leading-relaxed text-ink/90">
+              In recent years, the birdwatching community has become much more welcoming and accessible to young people. A growing number of young enthusiasts are joining the hobby, connecting with one another through online chat groups on platforms like <strong>WhatsApp</strong> to share sightings and plan trips. Instead of relying solely on printed field guides and posting photos on Facebook like older generations, younger birders often bring modern technology into the field. Using smartphone apps such as <strong>eBird</strong> and <strong>Merlin</strong>, they can quickly identify bird calls, track species, and record their observations, making it much easier for beginners to get started.
+            </p>
+          </div>
+        </article>
+
+        <!-- Older Generation Card: Mr. Huy & Mr. Duong -->
+        <article class="p-7 sm:p-9 rounded-3xl bg-canopy text-parchment border border-amberdawn/25 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-moss text-amberdawn border border-amberdawn/30">Seasoned Veterans</span>
+              <span class="font-mono text-xs text-parchment/70">Field Guides • Decade of Patience</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-parchment">
+              Experienced Birdwatchers Over the Years
+            </h3>
+            <div class="mt-4 space-y-4 text-sm sm:text-base leading-relaxed text-parchment/90">
+              <p>
+                While young people bring fresh energy, older and experienced birders bring years of patience and a deep love for nature. For many retirees and long-time enthusiasts, birdwatching is more than just a weekend pastime. It is a meaningful way to stay active, connect with the outdoors, and share simple joys with friends.
+              </p>
+              <p>
+                <strong>Mr. Huy</strong>, for instance, took up bird photography after retiring six or seven years ago, moving on from landscapes to capture vivid wild species and share his shots online.
+              </p>
+              <p>
+                Similarly, veteran birders like <strong>Mr. Duong</strong>, who has spent nearly a decade tracking birds across forests and wetlands, accepts tough field conditions from waking up before dawn to waiting until dusk for migratory species. For him, it is out of genuine passion. Across this older generation, steady commitment and quiet patience turn every field trip into a rewarding experience and help keep the spirit of birdwatching alive.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-parchment/15 grid grid-cols-2 gap-4 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-moss/60">
+              <span class="text-amberdawn block font-semibold">MR. HUY</span>
+              <span class="text-parchment/80">6–7 Years Post-Retirement</span>
+            </div>
+            <div class="p-3 rounded-xl bg-moss/60">
+              <span class="text-amberdawn block font-semibold">MR. DUONG</span>
+              <span class="text-parchment/80">~10 Years Forest &amp; Wetland Tracking</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- THE STORIES BEHIND THE SHOTS + INTERACTIVE POSTCARD BUILDER -->
+      <div class="mt-14 rounded-3xl bg-cream border border-canopy/15 p-6 sm:p-10 shadow-md">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs uppercase tracking-[0.22em] text-moss font-semibold">Field Archive &amp; Interactive Keepsake</span>
+          <h3 class="font-display text-3xl sm:text-4xl font-bold text-canopy mt-1">The Stories Behind the Shots</h3>
+          <p class="mt-2 text-sm sm:text-base text-ink/80">
+            For birdwatchers, every photo is not just a nice picture. It is a memory of a special meeting with nature. Select a field plate below and customize your own <strong>Birdwatcher’s Field Postcard</strong>.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Printable / Previewable Field Postcard -->
+          <div class="lg:col-span-7">
+            <div id="postcard-frame" class="rounded-2xl bg-parchment p-5 sm:p-7 border-2 border-canopy/20 shadow-xl transition-all">
+              <!-- Illustrated Botanical Bird Plate SVG -->
+              <div id="postcard-art" class="w-full aspect-[16/10] rounded-xl overflow-hidden relative border border-canopy/15">
+                <!-- Rendered dynamically via JS per selected plate -->
+              </div>
+
+              <!-- Structured Metadata from Section 4 -->
+              <div class="mt-5 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 id="plate-title" class="font-display text-2xl font-bold text-canopy">
+                    Emerald Kingfisher at Dawn
+                  </h4>
+                  <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-canopy text-amberdawn">FIELD PLATE 01</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-moss bg-cream/80 p-3 rounded-xl">
+                  <div><strong>Photographer:</strong> <span id="plate-photographer">Mr. Duong</span></div>
+                  <div><strong>Time &amp; Location:</strong> <span id="plate-location">05:15 AM • Hanoi Botanical Garden</span></div>
+                </div>
+                <p class="text-sm text-ink/90 leading-relaxed pt-1">
+                  <strong class="text-canopy">Photographer's Story:</strong>
+                  <span id="plate-story">Waited motionless behind a banyan trunk for 90 minutes in damp morning mist. The kingfisher landed for barely five seconds before diving—just long enough for a single burst at 1/2500s.</span>
+                </p>
+              </div>
+
+              <!-- Custom Reader Dedication Note -->
+              <div class="mt-5 pt-4 border-t border-dashed border-canopy/25 flex items-center justify-between gap-4">
+                <p id="postcard-dedication-preview" class="font-serif italic text-base text-canopy/85">
+                  “Patience is the quietest lens.” — Field Note from Hanoi
+                </p>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-ink/50 shrink-0">CANOPY CHRONICLE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Plate Selector & Postcard Customizer -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <label class="font-mono text-xs uppercase tracking-wider text-canopy font-semibold block mb-2.5">1. Choose Field Plate</label>
+              <div class="space-y-2.5" id="plate-selector-list">
+                <button type="button" data-plate="0" class="plate-btn w-full text-left p-3.5 rounded-xl bg-canopy text-parchment border border-canopy transition cursor-pointer">
+                  <span class="font-mono text-[11px] text-amberdawn block">PLATE 01 • MR. DUONG</span>
+                  <span class="font-display font-bold text-base">White-throated Kingfisher at Dawn</span>
+                </button>
+                <button type="button" data-plate="1" class="plate-btn w-full text-left p-3.5 rounded-xl bg-parchment hover:bg-canopy/10 text-canopy border border-canopy/15 transition cursor-pointer">
+                  <span class="font-mono text-[11px] text-moss block">PLATE 02 • MR. HUY</span>
+                  <span class="font-display font-bold text-base">Crimson Sunbird on Banyan Blossom</span>
+                </button>
+                <button type="button" data-plate="2" class="plate-btn w-full text-left p-3.5 rounded-xl bg-parchment hover:bg-canopy/10 text-canopy border border-canopy/15 transition cursor-pointer">
+                  <span class="font-mono text-[11px] text-moss block">PLATE 03 • MS. NGUYEN THANH HA</span>
+                  <span class="font-display font-bold text-base">Black-crowned Night Heron at Dusk</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="postcard-note-input" class="font-mono text-xs uppercase tracking-wider text-canopy font-semibold block mb-2">
+                2. Inscribe Your Field Reflection
+              </label>
+              <input id="postcard-note-input" type="text" maxlength="80" placeholder="Write a short note on patience & nature..." class="w-full px-4 py-3 rounded-xl bg-parchment border border-canopy/20 text-sm focus:outline-none focus:border-canopy" />
+            </div>
+
+            <button id="download-postcard-btn" type="button" class="w-full py-3.5 px-5 rounded-xl bg-amberdawn hover:bg-[#e2a335] text-canopy font-mono text-xs font-bold uppercase tracking-wider shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Download Field Postcard (PNG)</span>
+            </button>
+            <p id="postcard-toast" class="hidden font-mono text-xs text-moss text-center">
+              ✓ Field Postcard rendered and downloaded!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHAPTER 05: LOVING BIRDS MEANS PROTECTING THEM
+    ==================================================================== -->
+    <section id="chapter-5" class="scroll-mt-24 pt-6 pb-10">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-amberdawn bg-canopy px-3 py-1 rounded-full">Chapter 05</span>
+          <span class="h-px flex-1 bg-canopy/15"></span>
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-canopy leading-tight">
+          Loving birds means protecting them
+        </h2>
+
+        <div class="mt-8 space-y-5 text-base sm:text-lg leading-relaxed text-ink/90">
+          <p>
+            For birdwatchers, spotting a rare species can be an exciting moment. But beyond taking great photos and enjoying nature, the birdwatching community plays an important role in protecting wildlife. By recording photos, dates, and locations of bird sightings, especially migrating and rare birds, birdwatchers provide useful information to help track bird populations in the wild.
+          </p>
+          <p>
+            However, wild birds continue to face threats from illegal hunting and trading. According to <strong>Mr. Hao</strong>, a representative of the <strong>Vietnam Bird Research and Conservation Association</strong>, widespread demand for wild birds has contributed to excessive hunting. He also noted that law enforcement has become more active in recent years, although bird populations will need much longer to recover.
+          </p>
+        </div>
+
+        <blockquote class="my-8 p-7 sm:p-8 rounded-2xl bg-canopy text-parchment border-l-8 border-amberdawn shadow-lg">
+          <p class="font-serif italic text-xl sm:text-2xl leading-relaxed">
+            “Even though enforcement has been strengthened considerably, wild bird populations have not yet stabilised. It will take a long time for them to recover.”
+          </p>
+          <footer class="mt-3 font-mono text-xs uppercase tracking-widest text-amberdawn">
+            — Mr. Hao, Vietnam Bird Research and Conservation Association
+          </footer>
+        </blockquote>
+
+        <div class="space-y-5 text-base sm:text-lg leading-relaxed text-ink/90">
+          <p>
+            Yet protecting birds also starts with everyday choices. Mr. Hao warned that buying wild birds, even for <em>phóng sinh</em> (the practice of releasing animals), can create demand that encourages further trapping. His advice was simple: <strong>“Don't hunt birds, and don't eat them.”</strong>
+          </p>
+          <p class="font-medium text-canopy">
+            Ultimately, the greatest reward of birdwatching is not just capturing a beautiful photograph, but knowing that these birds can continue to live freely in the wild.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Conservation Pledge + Reader Poll + Comment Board -->
+      <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Conservation Pledge Card (5 cols) -->
+        <div class="lg:col-span-5 p-7 sm:p-8 rounded-3xl bg-canopy text-parchment border border-amberdawn/30 shadow-xl flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-amberdawn">Reader Action</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold mt-2">Pledge to Protect Wild Birds</h3>
+            <p class="mt-3 text-sm text-parchment/85 leading-relaxed">
+              Stand with Hanoi’s birdwatching community and conservationists: say no to wild-bird trapping, consumption, and commercial <em>phóng sinh</em> demand.
+            </p>
+            <div class="mt-6 p-4 rounded-2xl bg-moss/70 border border-parchment/15 text-center">
+              <span id="pledge-count" class="font-display text-4xl sm:text-5xl font-bold text-amberdawn block">1,428</span>
+              <span class="font-mono text-xs uppercase tracking-wider text-parchment/80 mt-1 block">Readers Have Signed the Pledge</span>
+            </div>
+          </div>
+
+          <button id="pledge-btn" type="button" class="mt-6 w-full py-4 px-6 rounded-2xl bg-amberdawn hover:bg-[#e5a638] text-canopy font-mono text-xs font-bold uppercase tracking-wider shadow-lg transition cursor-pointer">
+            🌿 Sign the Wild Bird Protection Pledge
+          </button>
+        </div>
+
+        <!-- Reader Poll (7 cols) -->
+        <div class="lg:col-span-7 p-7 sm:p-8 rounded-3xl bg-cream border border-canopy/15 shadow-sm">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-moss font-semibold">Reader Poll</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-canopy mt-1">
+            What stood out most to you about Hanoi’s birdwatchers?
+          </h3>
+          <p class="text-xs sm:text-sm text-ink/70 mt-1 mb-5">Cast your vote to see live reader perspectives:</p>
+
+          <div id="poll-options" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+          <p id="poll-footer" class="mt-4 font-mono text-xs text-moss">Total responses: 246 votes</p>
+        </div>
+      </div>
+
+      <!-- Reader Comment Board -->
+      <div class="mt-10 p-7 sm:p-9 rounded-3xl bg-cream border border-canopy/15 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-moss font-semibold">Community Voices</span>
+            <h3 class="font-display text-2xl font-bold text-canopy">Reader Reflections &amp; Field Notes</h3>
+          </div>
+          <span id="comment-count-badge" class="font-mono text-xs px-3 py-1 rounded-full bg-canopy text-parchment">3 Comments</span>
+        </div>
+
+        <!-- Add Comment Form -->
+        <form id="comment-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-7">
+          <input id="comment-name" type="text" required placeholder="Your name (e.g., Minh Anh)" class="sm:col-span-3 px-4 py-3 rounded-xl bg-parchment border border-canopy/20 text-sm focus:outline-none focus:border-canopy" />
+          <input id="comment-body" type="text" required placeholder="Share your thoughts on Hanoi's birdwatchers..." class="sm:col-span-7 px-4 py-3 rounded-xl bg-parchment border border-canopy/20 text-sm focus:outline-none focus:border-canopy" />
+          <button type="submit" class="sm:col-span-2 py-3 px-4 rounded-xl bg-canopy hover:bg-moss text-parchment font-mono text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+            Post
+          </button>
+        </form>
+
+        <!-- Comment List -->
+        <div id="comment-list" class="space-y-3.5">
+          <div class="p-4 rounded-2xl bg-parchment border border-canopy/10">
+            <div class="flex items-center justify-between font-mono text-xs text-moss mb-1">
+              <strong>Thu Trang • Journalism Student</strong>
+              <span>2 hours ago</span>
+            </div>
+            <p class="text-sm text-ink/90">Finding the kingfisher in the 600mm viewfinder made me realize how hard it actually is to spot a bird in dense foliage within five seconds!</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-parchment border border-canopy/10">
+            <div class="flex items-center justify-between font-mono text-xs text-moss mb-1">
+              <strong>Hoàng Nam • Hanoi</strong>
+              <span>5 hours ago</span>
+            </div>
+            <p class="text-sm text-ink/90">Mr. Hao’s message about phóng sinh really stayed with me. Loving birds truly means letting them remain wild and free.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-parchment border border-canopy/10">
+            <div class="flex items-center justify-between font-mono text-xs text-moss mb-1">
+              <strong>Lan Phương • Nature Lover</strong>
+              <span>1 day ago</span>
+            </div>
+            <p class="text-sm text-ink/90">Downloaded Merlin after reading Ms. Ha’s interview—had no idea so many species live right inside Hanoi’s Botanical Garden.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       EDITORIAL FOOTER
+  ====================================================================== -->
+  <footer class="bg-canopy text-parchment/80 border-t-4 border-amberdawn py-12 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="font-display text-2xl font-bold text-parchment">CANOPY CHRONICLE</span>
+        <p class="text-xs sm:text-sm text-parchment/70 mt-1 max-w-md">
+          Online Journalism Multimedia Production • “THE BIRDWATCHERS: WHERE PATIENCE TAKES FLIGHTS”. Featuring interviews with Mr. Duong, Ms. Nguyen Thanh Ha, Mr. Huy, and Mr. Hao.
+        </p>
+      </div>
+      <div class="font-mono text-xs space-y-1 text-parchment/65">
+        <p>AMBIENT AUDIO: SYNTHESIZED DAWN BIRDSONG (WEB AUDIO API)</p>
+        <p>© 2026 STUDENT MULTIMEDIA JOURNALISM EDITION</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FLOATING AMBIENT AUDIO PLAYER BAR (BOTTOM-RIGHT)
+  ====================================================================== -->
+  <div id="floating-audio-bar" class="fixed bottom-5 right-5 z-40 flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-canopy/95 backdrop-blur-md text-parchment border border-amberdawn/40 shadow-2xl">
+    <button id="float-play-btn" type="button" aria-label="Toggle Dawn Birdsong" class="w-10 h-10 rounded-xl bg-amberdawn text-canopy flex items-center justify-center hover:bg-[#e6a638] transition shrink-0 cursor-pointer">
+      <svg id="float-play-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+    </button>
+
+    <div class="pr-1">
+      <div class="flex items-center gap-2">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-amberdawn">Ambient Field Audio</span>
+        <!-- Animated Equalizer Bars -->
+        <div class="flex items-end gap-[2px] h-3">
+          <span class="eq-bar w-[2.5px] bg-amberdawn rounded-full eq-bar-1 eq-paused"></span>
+          <span class="eq-bar w-[2.5px] bg-amberdawn rounded-full eq-bar-2 eq-paused"></span>
+          <span class="eq-bar w-[2.5px] bg-amberdawn rounded-full eq-bar-3 eq-paused"></span>
+          <span class="eq-bar w-[2.5px] bg-amberdawn rounded-full eq-bar-4 eq-paused"></span>
+        </div>
+      </div>
+      <p class="text-xs font-medium text-parchment whitespace-nowrap">Dawn Birdsong • Hanoi Botanical Garden</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: WEB AUDIO BIRDSONG, 600MM LENS GAME, KIT BUILDER, POLLS
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -------------------------------------------------------------------
+         1. WEB AUDIO API: REALISTIC SYNTHESIZED MORNING BIRDSONG & SFX
+      -------------------------------------------------------------------- */
+      let audioCtx = null;
+      let isBirdsongPlaying = false;
+      let birdsongTimer = null;
+      let windNode = null;
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      // Soft dawn forest breeze using filtered pink/white noise
+      function startForestAmbience() {
+        if (!audioCtx || windNode) return;
+        const bufferSize = audioCtx.sampleRate * 3;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + white * 0.099046;
+          b1 = 0.96300 * b1 + white * 0.2965164;
+          b2 = 0.57000 * b2 + white * 1.0526913;
+          output[i] = (b0 + b1 + b2 + white * 0.1848) * 0.015;
+        }
+
+        const whiteNoise = audioCtx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 420;
+        filter.Q.value = 0.7;
+
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.35;
+
+        whiteNoise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        whiteNoise.start();
+        windNode = { source: whiteNoise, gain };
+      }
+
+      function stopForestAmbience() {
+        if (windNode) {
+          try { windNode.source.stop(); } catch (e) {}
+          windNode = null;
+        }
+      }
+
+      // Synthesize a melodic, organic bird chirp phrase
+      function triggerBirdChirp(speciesType = 'random') {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        const profiles = {
+          kingfisher: { base: 3400, sweep: 900, notes: 3, step: 0.11, dur: 0.09 },
+          sunbird: { base: 4300, sweep: -1100, notes: 5, step: 0.075, dur: 0.065 },
+          bulbul: { base: 2400, sweep: 750, notes: 4, step: 0.13, dur: 0.11 },
+        };
+
+        const keys = Object.keys(profiles);
+        const chosen = speciesType === 'random'
+          ? profiles[keys[Math.floor(Math.random() * keys.length)]]
+          : profiles[speciesType];
+
+        for (let i = 0; i < chosen.notes; i++) {
+          const startTime = now + i * chosen.step + Math.random() * 0.02;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          const fStart = chosen.base + (Math.random() * 350 - 175) - i * 110;
+          osc.frequency.setValueAtTime(fStart, startTime);
+          osc.frequency.exponentialRampToValueAtTime(
+            Math.max(900, fStart + chosen.sweep),
+            startTime + chosen.dur * 0.65
+          );
+          osc.frequency.exponentialRampToValueAtTime(
+            Math.max(850, fStart + chosen.sweep * 0.3),
+            startTime + chosen.dur
+          );
+
+          gain.gain.setValueAtTime(0.0001, startTime);
+          gain.gain.linearRampToValueAtTime(0.055, startTime + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + chosen.dur);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(startTime);
+          osc.stop(startTime + chosen.dur + 0.02);
+        }
+      }
+
+      // Synthesize realistic mechanical camera shutter click (for 600mm viewfinder)
+      function playShutterSound() {
+        ensureAudioContext();
+        const now = audioCtx.currentTime;
+        // Two rapid mechanical clicks (mirror up + curtain close)
+        [0, 0.055].forEach((offset, idx) => {
+          const bufferSize = audioCtx.sampleRate * 0.04;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.008));
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'highpass';
+          filter.frequency.value = idx === 0 ? 1400 : 1900;
+
+          const gain = audioCtx.createGain();
+          gain.gain.value = 0.25;
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start(now + offset);
+        });
+      }
+
+      function updateAudioUI() {
+        const navDot = document.getElementById('nav-audio-dot');
+        const navLabel = document.getElementById('nav-audio-label');
+        const floatIcon = document.getElementById('float-play-icon');
+        const eqBars = document.querySelectorAll('.eq-bar');
+
+        if (isBirdsongPlaying) {
+          navDot.className = 'w-2 h-2 rounded-full bg-amberdawn animate-ping';
+          navLabel.textContent = 'BIRDSONG: ON';
+          floatIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+          eqBars.forEach(b => b.classList.remove('eq-paused'));
+        } else {
+          navDot.className = 'w-2 h-2 rounded-full bg-parchment/40';
+          navLabel.textContent = 'BIRDSONG: OFF';
+          floatIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+          eqBars.forEach(b => b.classList.add('eq-paused'));
+        }
+      }
+
+      function startBirdsong() {
+        ensureAudioContext();
+        if (isBirdsongPlaying) return;
+        isBirdsongPlaying = true;
+        startForestAmbience();
+        triggerBirdChirp('bulbul');
+        setTimeout(() => { if (isBirdsongPlaying) triggerBirdChirp('kingfisher'); }, 750);
+
+        birdsongTimer = setInterval(() => {
+          if (isBirdsongPlaying) {
+            triggerBirdChirp('random');
+          }
+        }, 2800);
+        updateAudioUI();
+      }
+
+      function stopBirdsong() {
+        isBirdsongPlaying = false;
+        clearInterval(birdsongTimer);
+        stopForestAmbience();
+        updateAudioUI();
+      }
+
+      function toggleBirdsong() {
+        if (isBirdsongPlaying) stopBirdsong();
+        else startBirdsong();
+      }
+
+      // Entry Cover Dismissal
+      const entryCover = document.getElementById('entry-cover');
+      document.getElementById('enter-canopy-btn').addEventListener('click', () => {
+        startBirdsong();
+        entryCover.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+        setTimeout(() => entryCover.classList.add('hidden'), 1000);
+      });
+
+      document.getElementById('enter-silent-btn').addEventListener('click', () => {
+        entryCover.classList.add('opacity-0', 'pointer-events-none', '-translate-y-4');
+        setTimeout(() => entryCover.classList.add('hidden'), 1000);
+      });
+
+      document.getElementById('nav-audio-toggle').addEventListener('click', toggleBirdsong);
+      document.getElementById('float-play-btn').addEventListener('click', toggleBirdsong);
+
+      // Merlin Sound ID Buttons
+      document.querySelectorAll('.merlin-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ensureAudioContext();
+          const callType = btn.dataset.call;
+          triggerBirdChirp(callType);
+          const names = {
+            kingfisher: 'Common Kingfisher (Alcedo atthis) — Sharp territorial whistle played.',
+            sunbird: 'Olive-backed Sunbird (Cinnyris jugularis) — High-frequency nectar-feeding trill played.',
+            bulbul: 'Red-whiskered Bulbul (Pycnonotus jocosus) — Melodic morning canopy call played.'
+          };
+          document.getElementById('merlin-readout').textContent = '▶ Playing Acoustic Sample: ' + names[callType];
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         2. READING PROGRESS BAR
+      -------------------------------------------------------------------- */
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        document.getElementById('reading-progress').style.width = pct + '%';
+      });
+
+      /* -------------------------------------------------------------------
+         3. CHAPTER 01: STEALTH & LENS MOVEMENT SIMULATOR
+      -------------------------------------------------------------------- */
+      const stealthSlider = document.getElementById('stealth-slider');
+      stealthSlider.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        const badge = document.getElementById('stealth-status-badge');
+        const text = document.getElementById('stealth-text');
+        const icon = document.getElementById('stealth-bird-icon');
+
+        if (val < 40) {
+          badge.textContent = 'CALM & PERCHED';
+          badge.className = 'font-mono text-xs px-3 py-1 rounded-full bg-moss text-parchment';
+          icon.style.transform = 'translate(0, 0) scale(1)';
+          text.innerHTML = '<strong>Steady Observation:</strong> The bird remains relaxed on the branch, preening its feathers while you slowly align your tripod.';
+        } else if (val < 75) {
+          badge.textContent = 'ON HIGH ALERT';
+          badge.className = 'font-mono text-xs px-3 py-1 rounded-full bg-amberdawn text-canopy font-semibold';
+          icon.style.transform = 'translate(6px, -4px) scale(1.05)';
+          text.innerHTML = '<strong>Tail Flick &amp; Vigilance:</strong> The bird spots the barrel of your telephoto lens shifting. Freeze completely or it will bolt!';
+        } else {
+          badge.textContent = 'STARTLED — FLEW AWAY';
+          badge.className = 'font-mono text-xs px-3 py-1 rounded-full bg-red-700 text-white font-semibold';
+          icon.style.transform = 'translate(28px, -18px) rotate(-18deg) scale(0.85)';
+          text.innerHTML = '<strong>Target Lost:</strong> As Mr. Duong warns, pointing a lens too suddenly makes birds perceive it as a weapon aimed at them.';
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         4. CHAPTER 02: PACK THE BIRDWATCHER'S FIELD BAG (MINI-GAME)
+      -------------------------------------------------------------------- */
+      const gearCatalog = [
+        {
+          id: 'camera',
+          name: 'High-Shutter Camera Body',
+          tag: '2.1 • Essential',
+          icon: '📷',
+          essential: true,
+          note: '2.1. Camera body: Birds move quickly, sometimes disappearing within seconds. Supports very high shutter speeds to freeze fleeting movements.'
+        },
+        {
+          id: 'flash',
+          name: 'High-Power Camera Flash',
+          tag: 'Distractor',
+          icon: '⚡',
+          essential: false,
+          rejectReason: 'Harsh artificial flash blinds and startles wild birds—never used in ethical bird photography.'
+        },
+        {
+          id: 'telephoto',
+          name: '500–600mm Telephoto Lens',
+          tag: '2.2 • Essential',
+          icon: '🔭',
+          essential: true,
+          note: '2.2. Telephoto lens: Focal lengths of 500–600mm or more capture distant subjects without approaching too closely.'
+        },
+        {
+          id: 'neon',
+          name: 'Bright Neon Jacket',
+          tag: 'Distractor',
+          icon: '🦺',
+          essential: false,
+          rejectReason: 'High-visibility neon alerts birds from afar. Birdwatchers wear muted earth and forest tones to blend in.'
+        },
+        {
+          id: 'tripod',
+          name: 'Heavy-Duty Tripod',
+          tag: '2.3 • Essential',
+          icon: '📐',
+          essential: true,
+          note: '2.3. Tripod: A camera and telephoto lens can weigh 5–6 kg combined; a sturdy tripod supports long observation vigils.'
+        },
+        {
+          id: 'megaphone',
+          name: 'Loud Megaphone',
+          tag: 'Distractor',
+          icon: '📢',
+          essential: false,
+          rejectReason: 'Loud noise violates the silence of a birdwatching session and scares every species out of the canopy.'
+        },
+        {
+          id: 'speaker',
+          name: 'Bird-Call Speaker & Bait',
+          tag: '2.4 • Essential',
+          icon: '📻',
+          essential: true,
+          note: '2.4. Bird-attraction tools: Portable speakers playing recorded calls and bait draw birds closer—must be used responsibly without disrupting natural behaviour.'
+        },
+        {
+          id: 'selfie',
+          name: 'Short Selfie Stick',
+          tag: 'Distractor',
+          icon: '🤳',
+          essential: false,
+          rejectReason: 'Useless for wild birds perched high in tree canopies 30 meters away.'
+        }
+      ];
+
+      const packedIds = new Set();
+      const gearGrid = document.getElementById('gear-grid');
+      const bagCountEl = document.getElementById('bag-count');
+      const bagStatusMsg = document.getElementById('bag-status-msg');
+      const unlockedGearNotes = document.getElementById('unlocked-gear-notes');
+
+      function renderGearGrid() {
+        gearGrid.innerHTML = '';
+        gearCatalog.forEach(item => {
+          const isPacked = packedIds.has(item.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `p-4 rounded-2xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
+            isPacked
+              ? 'bg-amberdawn text-canopy border-amberdawn shadow-lg scale-[1.02]'
+              : 'bg-moss/50 hover:bg-moss text-parchment border-parchment/15'
+          }`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">${item.icon}</span>
+              <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded ${
+                isPacked ? 'bg-canopy text-amberdawn font-semibold' : 'bg-canopy/60 text-parchment/70'
+              }">${isPacked ? 'IN BAG ✓' : 'SELECT'}</span>
+            </div>
+            <p class="font-display font-bold text-base leading-snug">${item.name}</p>
+          `;
+          btn.addEventListener('click', () => handleGearClick(item));
+          gearGrid.appendChild(btn);
+        });
+
+        bagCountEl.textContent = packedIds.size;
+        unlockedGearNotes.innerHTML = '';
+        gearCatalog
+          .filter(i => packedIds.has(i.id))
+          .forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'p-3.5 rounded-xl bg-canopy/90 border border-amberdawn/35 text-xs sm:text-sm text-parchment/90 leading-relaxed';
+            card.textContent = item.note;
+            unlockedGearNotes.appendChild(card);
+          });
+      }
+
+      function handleGearClick(item) {
+        if (packedIds.has(item.id)) {
+          packedIds.delete(item.id);
+          bagStatusMsg.textContent = `Removed ${item.name} from your field backpack.`;
+          renderGearGrid();
+          return;
+        }
+
+        if (!item.essential) {
+          bagStatusMsg.innerHTML = `<span class="text-amberdawn font-semibold">⚠ Not suitable for birdwatching:</span> ${item.rejectReason}`;
+          return;
+        }
+
+        packedIds.add(item.id);
+        if (packedIds.size === 4) {
+          bagStatusMsg.innerHTML = `<span class="text-amberdawn font-bold">✓ Field Kit Complete (4/4)!</span> Your 6 kg telephoto rig is ready for a 3:30 AM departure.`;
+        } else {
+          bagStatusMsg.innerHTML = `<span class="text-amberdawn font-semibold">✓ Packed ${item.name}.</span> (${4 - packedIds.size} essential tool${4 - packedIds.size === 1 ? '' : 's'} remaining)`;
+        }
+        renderGearGrid();
+      }
+
+      document.getElementById('reset-bag-btn').addEventListener('click', () => {
+        packedIds.clear();
+        bagStatusMsg.textContent = 'Field bag emptied. Select the 4 essential tools above.';
+        renderGearGrid();
+      });
+      renderGearGrid();
+
+      /* -------------------------------------------------------------------
+         5. CHAPTER 03: SIGNATURE 600MM VIEWFINDER SPOT-THE-BIRD CANVAS GAME
+      -------------------------------------------------------------------- */
+      const lensStage = document.getElementById('lens-stage');
+      const canvas = document.getElementById('canopy-canvas');
+      const ctx = canvas.getContext('2d');
+      const reticle = document.getElementById('viewfinder-reticle');
+      const afBracket = document.getElementById('af-bracket');
+      const shutterFlash = document.getElementById('shutter-flash');
+      const feedbackBanner = document.getElementById('lens-feedback-banner');
+      const feedbackText = document.getElementById('lens-feedback-text');
+      const coordsText = document.getElementById('lens-coords');
+      const shotCounterEl = document.getElementById('shot-counter');
+      const capturedCard = document.getElementById('captured-species-card');
+
+      // Normalized bird coordinates (0..1) so it adapts cleanly to any screen size
+      let birdTarget = { x: 0.67, y: 0.44 };
+      let pointerPos = { x: 0.5, y: 0.5 };
+      let isBirdFound = false;
+      let shotsFired = 0;
+
+      // Possible natural perch spots on branches so Reset Search can vary the challenge
+      const perchSpots = [
+        { x: 0.67, y: 0.44 },
+        { x: 0.34, y: 0.39 },
+        { x: 0.74, y: 0.58 },
+      ];
+      let spotIndex = 0;
+
+      function resizeCanopyCanvas() {
+        const rect = lensStage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawWoodlandScene();
+      }
+
+      // Draw rich woodland scene with optional circular spotlight clip
+      function drawFullForestArtwork(w, h) {
+        // 1. Dawn Canopy Sky & Mist Gradient
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, '#173325');
+        skyGrad.addColorStop(0.45, '#2b543e');
+        skyGrad.addColorStop(0.85, '#496e4b');
+        skyGrad.addColorStop(1, '#1d3626');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Soft morning sunbeams
+        const sunGrad = ctx.createRadialGradient(w * 0.25, h * 0.15, 10, w * 0.25, h * 0.15, w * 0.65);
+        sunGrad.addColorStop(0, 'rgba(245, 204, 118, 0.38)');
+        sunGrad.addColorStop(0.5, 'rgba(212, 149, 42, 0.12)');
+        sunGrad.addColorStop(1, 'rgba(22, 43, 32, 0)');
+        ctx.fillStyle = sunGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Distant tree trunks in mist
+        ctx.fillStyle = 'rgba(18, 38, 28, 0.45)';
+        [0.12, 0.28, 0.52, 0.84, 0.93].forEach((tx, idx) => {
+          const trunkW = w * (0.025 + (idx % 2) * 0.012);
+          ctx.fillRect(w * tx, 0, trunkW, h);
+        });
+
+        // Distant foliage clusters
+        const foliageClusters = [
+          { x: 0.15, y: 0.2, r: w * 0.16, c: '#1f4230' },
+          { x: 0.48, y: 0.14, r: w * 0.2, c: '#234a36' },
+          { x: 0.82, y: 0.22, r: w * 0.18, c: '#1b3b2b' },
+          { x: 0.22, y: 0.78, r: w * 0.19, c: '#173324' },
+          { x: 0.78, y: 0.82, r: w * 0.22, c: '#152e21' },
+        ];
+        foliageClusters.forEach(f => {
+          ctx.beginPath();
+          ctx.arc(w * f.x, h * f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = f.c;
+          ctx.fill();
+        });
+
+        // 2. Main Mossy Branches Crossing the Frame
+        ctx.lineCap = 'round';
+
+        // Left-to-center branch (supports spot 2)
+        ctx.strokeStyle = '#3b2b1e';
+        ctx.lineWidth = Math.max(8, w * 0.014);
+        ctx.beginPath();
+        ctx.moveTo(-10, h * 0.48);
+        ctx.quadraticCurveTo(w * 0.25, h * 0.44, w * 0.46, h * 0.36);
+        ctx.stroke();
+
+        // Right-to-center primary branch (supports spot 1 & 3)
+        ctx.lineWidth = Math.max(10, w * 0.017);
+        ctx.beginPath();
+        ctx.moveTo(w + 15, h * 0.38);
+        ctx.quadraticCurveTo(w * 0.76, h * 0.47, w * 0.55, h * 0.51);
+        ctx.stroke();
+
+        // Lower branch
+        ctx.lineWidth = Math.max(9, w * 0.015);
+        ctx.beginPath();
+        ctx.moveTo(w + 10, h * 0.68);
+        ctx.quadraticCurveTo(w * 0.78, h * 0.63, w * 0.61, h * 0.65);
+        ctx.stroke();
+
+        // Moss highlights along branches
+        ctx.strokeStyle = '#5c8a47';
+        ctx.lineWidth = Math.max(3, w * 0.004);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.58, h * 0.49);
+        ctx.quadraticCurveTo(w * 0.75, h * 0.45, w * 0.95, h * 0.39);
+        ctx.stroke();
+
+        // Decorative leaves along twigs
+        const leafPositions = [
+          [0.14, 0.44, -0.4], [0.23, 0.41, 0.3], [0.42, 0.35, -0.2],
+          [0.57, 0.50, 0.4], [0.85, 0.41, -0.35], [0.91, 0.38, 0.25],
+          [0.64, 0.65, -0.3], [0.86, 0.62, 0.35]
+        ];
+        leafPositions.forEach(([lx, ly, rot]) => {
+          ctx.save();
+          ctx.translate(w * lx, h * ly);
+          ctx.rotate(rot);
+          ctx.fillStyle = '#3e7343';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, w * 0.022, w * 0.008, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // 3. Detailed Perched Bird (White-throated Kingfisher) at birdTarget
+        const bx = w * birdTarget.x;
+        const by = h * birdTarget.y;
+        const scale = Math.max(0.75, w / 920);
+
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.scale(scale, scale);
+
+        // Tail feathers (turquoise blue)
+        ctx.fillStyle = '#137a9c';
+        ctx.beginPath();
+        ctx.moveTo(-10, 12);
+        ctx.lineTo(-34, 34);
+        ctx.lineTo(-24, 38);
+        ctx.lineTo(-2, 16);
+        ctx.closePath();
+        ctx.fill();
+
+        // Chestnut brown belly & flanks
+        ctx.fillStyle = '#8c3b1c';
+        ctx.beginPath();
+        ctx.ellipse(0, 4, 15, 20, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Brilliant turquoise wing & back
+        ctx.fillStyle = '#199ec2';
+        ctx.beginPath();
+        ctx.ellipse(-6, 2, 11, 18, 0.32, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Wing shimmer highlight
+        ctx.fillStyle = '#4ad2f5';
+        ctx.beginPath();
+        ctx.ellipse(-7, 0, 5, 11, 0.32, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp white throat bib
+        ctx.fillStyle = '#F6F3EB';
+        ctx.beginPath();
+        ctx.ellipse(7, -3, 7, 10, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Chestnut head
+        ctx.fillStyle = '#7a3116';
+        ctx.beginPath();
+        ctx.arc(6, -16, 11, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Long dagger-like coral-red kingfisher beak
+        ctx.fillStyle = '#d94826';
+        ctx.beginPath();
+        ctx.moveTo(15, -19);
+        ctx.lineTo(42, -14);
+        ctx.lineTo(15, -12);
+        ctx.closePath();
+        ctx.fill();
+
+        // Eye with crisp catchlight
+        ctx.fillStyle = '#0f1411';
+        ctx.beginPath();
+        ctx.arc(10, -17, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(10.7, -17.7, 0.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Claws gripping the branch
+        ctx.strokeStyle = '#d95b38';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, 21);
+        ctx.lineTo(2, 27);
+        ctx.moveTo(6, 21);
+        ctx.lineTo(8, 27);
+        ctx.stroke();
+
+        ctx.restore();
+
+        // 4. Foreground framing leaves (subtle depth)
+        ctx.fillStyle = '#0f2218';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.04, h * 0.12, w * 0.09, h * 0.04, 0.4, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.96, h * 0.88, w * 0.11, h * 0.05, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawWoodlandScene() {
+        const rect = lensStage.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        if (!w || !h) return;
+
+        ctx.clearRect(0, 0, w, h);
+
+        if (isBirdFound) {
+          // Full daylight reveal when bird is captured!
+          drawFullForestArtwork(w, h);
+          return;
+        }
+
+        // Otherwise: Darkened canopy base + circular lens spotlight
+        ctx.fillStyle = '#060c09';
+        ctx.fillRect(0, 0, w, h);
+
+        // Very faint silhouette hint of dark foliage
+        ctx.save();
+        ctx.globalAlpha = 0.06;
+        drawFullForestArtwork(w, h);
+        ctx.restore();
+
+        // Circular Viewfinder Spotlight Clip
+        const radius = window.innerWidth < 640 ? 85 : 102;
+        const cx = pointerPos.x * w;
+        const cy = pointerPos.y * h;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Render full vivid artwork inside the circular lens
+        drawFullForestArtwork(w, h);
+
+        // Subtle optical lens vignette inside the circle
+        const lensVig = ctx.createRadialGradient(cx, cy, radius * 0.65, cx, cy, radius);
+        lensVig.addColorStop(0, 'rgba(0,0,0,0)');
+        lensVig.addColorStop(1, 'rgba(0,0,0,0.48)');
+        ctx.fillStyle = lensVig;
+        ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+        ctx.restore();
+      }
+
+      function updateReticlePosition(clientX, clientY) {
+        const rect = lensStage.getBoundingClientRect();
+        const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+        pointerPos = { x: relX, y: relY };
+
+        reticle.style.left = `${relX * 100}%`;
+        reticle.style.top = `${relY * 100}%`;
+        coordsText.textContent = `X:${Math.round(relX * 1000)} Y:${Math.round(relY * 1000)}`;
+
+        // Subtle AF bracket highlight when hovering close to the bird (without spoiling)
+        const dist = Math.hypot((relX - birdTarget.x) * rect.width, (relY - birdTarget.y) * rect.height);
+        if (dist < 62 && !isBirdFound) {
+          afBracket.classList.add('border-emerald-400', 'scale-110');
+          afBracket.classList.remove('border-amberdawn');
+        } else {
+          afBracket.classList.remove('border-emerald-400', 'scale-110');
+          afBracket.classList.add('border-amberdawn');
+        }
+
+        drawWoodlandScene();
+      }
+
+      lensStage.addEventListener('mousemove', (e) => {
+        if (isBirdFound) return;
+        updateReticlePosition(e.clientX, e.clientY);
+      });
+
+      lensStage.addEventListener('touchmove', (e) => {
+        if (isBirdFound) return;
+        if (e.touches && e.touches[0]) {
+          e.preventDefault();
+          updateReticlePosition(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      // Click / Tap to fire shutter and check if circular viewfinder is over the bird
+      lensStage.addEventListener('click', (e) => {
+        if (isBirdFound) return;
+        updateReticlePosition(e.clientX, e.clientY);
+
+        shotsFired++;
+        shotCounterEl.textContent = shotsFired;
+        playShutterSound();
+
+        const rect = lensStage.getBoundingClientRect();
+        const hitRadius = window.innerWidth < 640 ? 64 : 76;
+        const dist = Math.hypot(
+          (pointerPos.x - birdTarget.x) * rect.width,
+          (pointerPos.y - birdTarget.y) * rect.height
+        );
+
+        if (dist <= hitRadius) {
+          // SUCCESS: Bird spotted & photographed!
+          isBirdFound = true;
+          shutterFlash.classList.remove('flash-active');
+          void shutterFlash.offsetWidth;
+          shutterFlash.classList.add('flash-active');
+
+          reticle.classList.add('opacity-0');
+          lensStage.classList.remove('cursor-none');
+          capturedCard.classList.remove('hidden');
+
+          feedbackBanner.className = 'mb-4 px-4 py-3 rounded-xl bg-moss border border-amberdawn flex items-center justify-between gap-3 text-xs sm:text-sm font-mono transition-all';
+          feedbackText.innerHTML = `<span class="text-amberdawn font-bold">✓ CAPTURED IN ${shotsFired} SHOT${shotsFired === 1 ? '' : 'S'}!</span> Full canopy illuminated — White-throated Kingfisher spotted.`;
+          triggerBirdChirp('kingfisher');
+          drawWoodlandScene();
+        } else {
+          // MISSED: Shake reticle, flash red AF bracket, prompt to try again
+          reticle.classList.remove('hud-shake');
+          void reticle.offsetWidth;
+          reticle.classList.add('hud-shake');
+
+          afBracket.classList.add('border-red-500');
+          setTimeout(() => afBracket.classList.remove('border-red-500'), 450);
+
+          feedbackBanner.className = 'mb-4 px-4 py-3 rounded-xl bg-red-950/90 border border-red-500/60 flex items-center justify-between gap-3 text-xs sm:text-sm font-mono transition-all';
+          feedbackText.innerHTML = `<span class="text-red-300 font-bold">✕ MISSED!</span> No bird in frame — pan carefully across the branches and try again.`;
+        }
+      });
+
+      document.getElementById('reset-lens-btn').addEventListener('click', () => {
+        isBirdFound = false;
+        shotsFired = 0;
+        shotCounterEl.textContent = '0';
+        spotIndex = (spotIndex + 1) % perchSpots.length;
+        birdTarget = perchSpots[spotIndex];
+
+        reticle.classList.remove('opacity-0');
+        lensStage.classList.add('cursor-none');
+        capturedCard.classList.add('hidden');
+        feedbackBanner.className = 'mb-4 px-4 py-3 rounded-xl bg-canopy/90 border border-parchment/15 flex items-center justify-between gap-3 text-xs sm:text-sm font-mono transition-all';
+        feedbackText.textContent = '[NEW SEARCH] The bird relocated to another branch! Pan your 600mm viewfinder to find it.';
+        drawWoodlandScene();
+      });
+
+      window.addEventListener('resize', resizeCanopyCanvas);
+      resizeCanopyCanvas();
+
+      /* -------------------------------------------------------------------
+         6. CHAPTER 03: INTERACTIVE 5-STEP ROUTINE TABS
+      -------------------------------------------------------------------- */
+      const routineSteps = [
+        {
+          badge: 'Phase 01 / 05',
+          icon: '👀',
+          title: 'Observing and spotting the target',
+          desc: 'Birdwatchers look across tree branches or water surfaces while listening carefully for bird sounds. Even a soft chirp or a moving leaf can be a sign that a bird is nearby.',
+          tip: 'KEY SKILL: Acoustic awareness & peripheral scanning'
+        },
+        {
+          badge: 'Phase 02 / 05',
+          icon: '🧭',
+          title: 'Identifying the species',
+          desc: 'Once a bird is spotted, people use binoculars to identify it by its body shape, feather colors, calls, and feeding habits.',
+          tip: 'KEY SKILL: Silhouette & plumage recognition'
+        },
+        {
+          badge: 'Phase 03 / 05',
+          icon: '🌿',
+          title: 'Approaching and choosing a spot',
+          desc: 'To avoid scaring the bird away, birdwatchers move slowly and quietly. They use trees or bushes to hide, find good lighting, and keep a safe distance.',
+          tip: 'KEY SKILL: Concealment & sun-angle positioning'
+        },
+        {
+          badge: 'Phase 04 / 05',
+          icon: '⏱️',
+          title: 'Waiting and taking photos',
+          desc: 'This step tests their patience. Photographers adjust their cameras, stay completely still, and wait for the bird to land in a good position. Then, they quickly aim their lenses and take multiple photos to capture the moment.',
+          tip: 'KEY SKILL: Continuous burst mode within 5-second windows'
+        },
+        {
+          badge: 'Phase 05 / 05',
+          icon: '🤝',
+          title: 'Checking the results',
+          desc: 'After taking photos, the group gathers around the camera screen to look at the pictures and talk about the bird they just saw.',
+          tip: 'KEY SKILL: Community knowledge sharing & eBird logging'
+        }
+      ];
+
+      document.querySelectorAll('.routine-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.routine-tab').forEach(t => {
+            t.className = 'routine-tab text-left p-4 rounded-2xl bg-cream hover:bg-canopy/10 text-canopy border border-canopy/15 transition cursor-pointer';
+            t.querySelector('span:first-child').className = 'font-mono text-xs text-moss block';
+          });
+          tab.className = 'routine-tab active text-left p-4 rounded-2xl bg-canopy text-parchment border border-canopy transition cursor-pointer';
+          tab.querySelector('span:first-child').className = 'font-mono text-xs text-amberdawn block';
+
+          const step = routineSteps[Number(tab.dataset.step)];
+          document.getElementById('routine-badge').textContent = step.badge;
+          document.getElementById('routine-icon').textContent = step.icon;
+          document.getElementById('routine-title').textContent = step.title;
+          document.getElementById('routine-desc').textContent = step.desc;
+          document.getElementById('routine-tip').textContent = step.tip;
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         7. CHAPTER 04: STORIES BEHIND THE SHOTS & FIELD POSTCARD BUILDER
+      -------------------------------------------------------------------- */
+      const photoPlates = [
+        {
+          title: 'White-throated Kingfisher at Dawn',
+          photographer: 'Mr. Duong',
+          location: '05:15 AM • Hanoi Botanical Garden',
+          story: 'Waited motionless behind a banyan trunk for 90 minutes in damp morning mist. The kingfisher landed for barely five seconds before diving—just long enough for a single burst at 1/2500s.',
+          bgTop: '#162B20',
+          bgBottom: '#2d5740',
+          birdBody: '#199ec2',
+          birdBelly: '#8c3b1c',
+          birdHead: '#7a3116',
+          accent: '#D4952A'
+        },
+        {
+          title: 'Crimson Sunbird on Banyan Blossom',
+          photographer: 'Mr. Huy',
+          location: '06:10 AM • West Lake Canopy Trail',
+          story: 'After retiring six years ago, Mr. Huy returned to this same flowering branch four mornings in a row until the sunbird hovered in golden sidelight.',
+          bgTop: '#24361d',
+          bgBottom: '#4b6332',
+          birdBody: '#c92a2a',
+          birdBelly: '#e6b800',
+          birdHead: '#991b1b',
+          accent: '#f59f00'
+        },
+        {
+          title: 'Black-crowned Night Heron at Dusk',
+          photographer: 'Ms. Nguyen Thanh Ha',
+          location: '05:50 PM • Red River Wetland Edge',
+          story: 'Spotted using Merlin acoustic ID just before sunset. Captured in low twilight as the heron stepped quietly along the reeds to hunt.',
+          bgTop: '#141e26',
+          bgBottom: '#2b4252',
+          birdBody: '#4a6070',
+          birdBelly: '#e9ecef',
+          birdHead: '#1c2833',
+          accent: '#D4952A'
+        }
+      ];
+
+      let activePlateIdx = 0;
+
+      function renderPostcardPlate(idx) {
+        activePlateIdx = idx;
+        const p = photoPlates[idx];
+        document.getElementById('plate-title').textContent = p.title;
+        document.getElementById('plate-photographer').textContent = p.photographer;
+        document.getElementById('plate-location').textContent = p.location;
+        document.getElementById('plate-story').textContent = p.story;
+
+        document.getElementById('postcard-art').innerHTML = `
+          <svg viewBox="0 0 640 360" class="w-full h-full block">
+            <defs>
+              <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${p.bgTop}" />
+                <stop offset="100%" stop-color="${p.bgBottom}" />
+              </linearGradient>
+            </defs>
+            <rect width="640" height="360" fill="url(#plateGrad)" />
+            <circle cx="490" cy="95" r="56" fill="${p.accent}" opacity="0.25" />
+            <path d="M-20 265 Q220 215 440 235 T660 205" stroke="#2d1f14" stroke-width="14" fill="none" stroke-linecap="round" />
+            <ellipse cx="140" cy="232" rx="28" ry="10" transform="rotate(-20 140 232)" fill="#3b6e44" />
+            <ellipse cx="485" cy="222" rx="30" ry="11" transform="rotate(18 485 222)" fill="#3b6e44" />
+            <g transform="translate(325, 198) scale(1.7)">
+              <polygon points="-10,12 -34,34 -22,38 -2,16" fill="${p.birdBody}" />
+              <ellipse cx="0" cy="4" rx="15" ry="20" transform="rotate(14)" fill="${p.birdBelly}" />
+              <ellipse cx="-6" cy="2" rx="11" ry="18" transform="rotate(18)" fill="${p.birdBody}" />
+              <circle cx="6" cy="-16" r="11" fill="${p.birdHead}" />
+              <polygon points="15,-19 42,-14 15,-12" fill="#e8590c" />
+              <circle cx="10" cy="-17" r="2.2" fill="#111" />
+            </g>
+            <text x="24" y="336" fill="#F6F3EB" opacity="0.7" font-family="monospace" font-size="12">600MM TELEPHOTO ARCHIVE • HANOI</text>
+          </svg>
+        `;
+      }
+
+      document.querySelectorAll('.plate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.plate-btn').forEach(b => {
+            b.className = 'plate-btn w-full text-left p-3.5 rounded-xl bg-parchment hover:bg-canopy/10 text-canopy border border-canopy/15 transition cursor-pointer';
+            b.querySelector('span:first-child').className = 'font-mono text-[11px] text-moss block';
+          });
+          btn.className = 'plate-btn w-full text-left p-3.5 rounded-xl bg-canopy text-parchment border border-canopy transition cursor-pointer';
+          btn.querySelector('span:first-child').className = 'font-mono text-[11px] text-amberdawn block';
+          renderPostcardPlate(Number(btn.dataset.plate));
+        });
+      });
+
+      document.getElementById('postcard-note-input').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        document.getElementById('postcard-dedication-preview').textContent = val
+          ? `“${val}” — Field Note from Hanoi`
+          : '“Patience is the quietest lens.” — Field Note from Hanoi';
+      });
+
+      // Export Postcard as PNG via offscreen Canvas
+      document.getElementById('download-postcard-btn').addEventListener('click', () => {
+        const p = photoPlates[activePlateIdx];
+        const noteText = document.getElementById('postcard-dedication-preview').textContent;
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = 900;
+        offCanvas.height = 560;
+        const octx = offCanvas.getContext('2d');
+
+        octx.fillStyle = '#F6F3EB';
+        octx.fillRect(0, 0, 900, 560);
+        octx.strokeStyle = '#162B20';
+        octx.lineWidth = 12;
+        octx.strokeRect(18, 18, 864, 524);
+
+        const grad = octx.createLinearGradient(0, 40, 0, 340);
+        grad.addColorStop(0, p.bgTop);
+        grad.addColorStop(1, p.bgBottom);
+        octx.fillStyle = grad;
+        octx.fillRect(42, 42, 816, 290);
+
+        octx.fillStyle = '#F6F3EB';
+        octx.font = 'bold 30px Georgia, serif';
+        octx.fillText(p.title, 66, 295);
+
+        octx.fillStyle = '#162B20';
+        octx.font = 'bold 20px monospace';
+        octx.fillText(`PHOTOGRAPHER: ${p.photographer}  |  ${p.location}`, 44, 382);
+
+        octx.fillStyle = '#274736';
+        octx.font = 'italic 22px Georgia, serif';
+        octx.fillText(noteText.slice(0, 68), 44, 445);
+
+        octx.fillStyle = '#D4952A';
+        octx.font = 'bold 15px monospace';
+        octx.fillText('THE BIRDWATCHERS: WHERE PATIENCE TAKES FLIGHTS • CANOPY CHRONICLE', 44, 505);
+
+        const link = document.createElement('a');
+        link.download = `Birdwatcher-Postcard-${activePlateIdx + 1}.png`;
+        link.href = offCanvas.toDataURL('image/png');
+        link.click();
+
+        const toast = document.getElementById('postcard-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 3200);
+      });
+
+      renderPostcardPlate(0);
+
+      /* -------------------------------------------------------------------
+         8. CHAPTER 05: CONSERVATION PLEDGE, READER POLL & COMMENT BOARD
+      -------------------------------------------------------------------- */
+      let pledgeCount = 1428;
+      let hasPledged = false;
+      const pledgeBtn = document.getElementById('pledge-btn');
+      pledgeBtn.addEventListener('click', () => {
+        if (hasPledged) return;
+        hasPledged = true;
+        pledgeCount++;
+        document.getElementById('pledge-count').textContent = pledgeCount.toLocaleString();
+        pledgeBtn.textContent = '✓ Thank You — You Pledged to Protect Wild Birds';
+        pledgeBtn.classList.remove('bg-amberdawn', 'hover:bg-[#e5a638]');
+        pledgeBtn.classList.add('bg-moss', 'text-amberdawn', 'border', 'border-amberdawn');
+      });
+
+      // Reader Poll
+      const pollData = [
+        { label: 'Waking up at 3–4 AM and waiting motionless for a 5-second shot', votes: 98 },
+        { label: 'How heavy 600mm lenses and tripods (5–6 kg) require pure endurance', votes: 64 },
+        { label: 'Younger & older generations uniting through eBird, Merlin & field guides', votes: 49 },
+        { label: 'Mr. Hao’s conservation call against wild-bird hunting & phóng sinh', votes: 35 },
+      ];
+      let hasVoted = false;
+
+      function renderPoll() {
+        const container = document.getElementById('poll-options');
+        const total = pollData.reduce((sum, item) => sum + item.votes, 0);
+        container.innerHTML = '';
+
+        pollData.forEach((item, idx) => {
+          const pct = Math.round((item.votes / total) * 100);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left p-4 rounded-2xl bg-parchment hover:border-canopy border border-canopy/15 relative overflow-hidden transition cursor-pointer';
+          btn.innerHTML = `
+            <div class="absolute inset-y-0 left-0 bg-amberdawn/25 transition-all duration-500" style="width: ${hasVoted ? pct : 0}%"></div>
+            <div class="relative z-10 flex items-center justify-between gap-3">
+              <span class="text-sm sm:text-base font-medium text-canopy">${item.label}</span>
+              <span class="font-mono text-xs font-bold text-moss shrink-0">${hasVoted ? pct + '%' : 'VOTE'}</span>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            if (!hasVoted) {
+              item.votes++;
+              hasVoted = true;
+              renderPoll();
+              document.getElementById('poll-footer').textContent = `Thank you for voting! Total responses: ${total + 1} votes`;
+            }
+          });
+          container.appendChild(btn);
+        });
+      }
+      renderPoll();
+
+      // Comment Board
+      const commentForm = document.getElementById('comment-form');
+      const commentList = document.getElementById('comment-list');
+      let commentCount = 3;
+
+      commentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('comment-name');
+        const bodyInput = document.getElementById('comment-body');
+        const name = nameInput.value.trim();
+        const body = bodyInput.value.trim();
+        if (!name || !body) return;
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-parchment border-2 border-amberdawn/60';
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between font-mono text-xs text-moss mb-1';
+        const strong = document.createElement('strong');
+        strong.textContent = `${name} • Reader`;
+        const time = document.createElement('span');
+        time.textContent = 'Just now';
+        header.append(strong, time);
+
+        const p = document.createElement('p');
+        p.className = 'text-sm text-ink/90';
+        p.textContent = body;
+
+        card.append(header, p);
+        commentList.prepend(card);
+
+        commentCount++;
+        document.getElementById('comment-count-badge').textContent = `${commentCount} Comments`;
+        nameInput.value = '';
+        bodyInput.value = '';
+      });
+    });
+  </script>
+</body>
+</html>
